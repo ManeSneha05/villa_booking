@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Villa Booking | Royal Villa Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5EFE6;
+            margin: 0;
+            padding: 0;
+            color: #3E2723;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3E2723, #6D4C41);
+            color: #F5EFE6;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 4px solid #C5A15A;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+        }
+        
+        header p {
+            color: #E5D3B3;
+        }
+        
+        .container {
+            background: #FFFCF7;
+            width: 90%;
+            max-width: 500px;
+            margin: 35px auto;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #E0CEB4;
+            box-shadow: 0 5px 20px rgba(62, 39, 35, 0.15);
+        }
+        
+        h2 {
+            color: #4E342E;
+            text-align: center;
+        }
+        
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #5D4037;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #CDB99E;
+            border-radius: 6px;
+            background: white;
+            font-size: 15px;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #A67C32;
+            box-shadow: 0 0 5px #D7B875;
+        }
+        
+        button {
+            width: 100%;
+            background: #C5A15A;
+            color: #3E2723;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #D7B875;
+        }
+        
+        .success {
+            text-align: center;
+            color: #4E342E;
+            padding: 15px;
+        }
+        
+        .success h2 {
+            color: #A67C32;
+        }
+        
+        .success h3 {
+            color: #6D4C41;
+        }
+        
+        .total {
+            background: #F5EFE6;
+            border: 1px solid #C5A15A;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .error {
+            text-align: center;
+            color: #B3261E;
+            background: #FCE8E6;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        
+        .back {
+            text-align: center;
+            margin: 25px;
+        }
+        
+        .back a {
+            color: #6D4C41;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .back a:hover {
+            color: #A67C32;
+        }
+        
+        @media(max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'booking/navbar.html' %}
+
+    <header>
+        <h1>ROYAL VILLA BOOKING</h1>
+        <p>Your Luxury Holiday Starts Here</p>
+    </header>
+
+    <div class="container">
+
+        {% if success %}
+
+        <div class="success">
+            <h2>✓ Booking Successful!</h2>
+            <h3>Your Villa Booking is Confirmed.</h3>
+
+            <div class="total">
+                <h2>Total Amount: ₹{{ total_price }}</h2>
+            </div>
+
+            <p>Thank you for choosing Royal Villa Booking!</p>
+
+            <a href="{% url 'my_bookings' %}">
+                View My Bookings
+            </a>
+        </div>
+
+        {% else %}
+
+        <h2>Complete Your Booking</h2>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Customer Name</label>
+            <input type="text" name="customer_name" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter 10 digit phone number" pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Select Villa</label>
+            <select name="villa" required>
+                <option value="">Choose a Villa</option>
+                {% for villa in villas %}
+                <option value="{{ villa.id }}">
+                    {{ villa.villa_name }} - ₹{{ villa.price_per_day }}/day
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Check-in Date</label>
+            <input type="date" name="check_in" required>
+
+            <label>Check-out Date</label>
+            <input type="date" name="check_out" required>
+
+            <label>Number of Guests</label>
+            <input type="number" name="guests" min="1" placeholder="Enter number of guests" required>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+
+        {% endif %}
+
+    </div>
+
+    <div class="back">
+        <a href="/">← Back to Home</a>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    {% load static %}
+    <title>Available Villas | Royal Villa Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5EFE6;
+            margin: 0;
+            color: #3E2723;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3E2723, #6D4C41);
+            color: #F5EFE6;
+            padding: 30px 15px;
+            text-align: center;
+            border-bottom: 4px solid #C5A15A;
+        }
+        
+        header h1 {
+            font-size: 34px;
+            margin: 0;
+        }
+        
+        header p {
+            color: #E5D3B3;
+        }
+        
+        .search-box {
+            text-align: center;
+            padding: 30px 15px;
+        }
+        
+        input {
+            padding: 13px;
+            width: 280px;
+            max-width: 90%;
+            border: 1px solid #BCA58A;
+            border-radius: 6px;
+            background: white;
+            font-size: 15px;
+        }
+        
+        button {
+            padding: 13px 23px;
+            background: #C5A15A;
+            color: #3E2723;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #D7B875;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            padding: 20px;
+        }
+        
+        .villa-card {
+            background: #FFFCF7;
+            width: 320px;
+            border: 1px solid #E0CEB4;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(62, 39, 35, 0.15);
+            padding-bottom: 22px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        
+        .villa-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(62, 39, 35, 0.25);
+        }
+        
+        .villa-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .villa-card h2 {
+            color: #4E342E;
+            margin-top: 18px;
+        }
+        
+        .villa-card p {
+            padding: 0 14px;
+            color: #795548;
+            line-height: 1.5;
+        }
+        
+        .price {
+            color: #A67C32 !important;
+            font-size: 21px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #6D4C41;
+            color: white;
+            padding: 12px 26px;
+            text-decoration: none;
+            border: 1px solid #C5A15A;
+            border-radius: 6px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3E2723;
+        }
+        
+        .back {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .no-villas {
+            text-align: center;
+            width: 100%;
+            color: #6D4C41;
+        }
+        
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+            .villa-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    {% include 'booking/navbar.html' %}
+
+    <header>
+        <h1>Explore Our Beautiful Villas</h1>
+        <p>Luxury • Comfort • Memorable Holidays</p>
+    </header>
+
+    <div class="search-box">
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search by location..." value="{{ request.GET.search }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="container">
+
+        {% for villa in villas %}
+
+        <div class="villa-card">
+
+            {% if villa.image %}
+            <img src="{{ villa.image.url }}" alt="{{ villa.villa_name }}"> {% else %}
+            <p>No Image Available</p>
+            {% endif %}
+
+            <h2>{{ villa.villa_name }}</h2>
+
+            <p>📍 {{ villa.location }}</p>
+
+            <p class="price">
+                ₹{{ villa.price_per_day }} / Day
+            </p>
+
+            <p>{{ villa.description }}</p>
+
+            <a href="{% url 'book_villa' %}" class="btn">
+                Book Now
+            </a>
+
+        </div>
+
+        {% empty %}
+        <div class="no-villas">
+            <h2>No Villas Available</h2>
+            <p>Try searching another location.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="back">
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+
+</body>
+
+</html>

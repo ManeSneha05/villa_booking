@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Bookings | Royal Villa Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5EFE6;
+            margin: 0;
+            color: #3E2723;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3E2723, #6D4C41);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 4px solid #C5A15A;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+        }
+        
+        .container {
+            padding: 25px 15px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        .card {
+            background: #FFFCF7;
+            padding: 25px;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid #D7C3A5;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(62, 39, 35, 0.12);
+            text-align: left;
+        }
+        
+        .card h2 {
+            color: #6D4C41;
+            border-bottom: 2px solid #C5A15A;
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+        
+        .card p {
+            color: #5D4037;
+            padding: 5px 0;
+            border-bottom: 1px solid #EEE4D6;
+        }
+        
+        .card p strong {
+            color: #3E2723;
+        }
+        
+        button {
+            background: #8B2929;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+        
+        button:hover {
+            background: #641C1C;
+        }
+        
+        .empty {
+            background: #FFFCF7;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .empty h2 {
+            color: #6D4C41;
+        }
+        
+        .home-link {
+            display: block;
+            text-align: center;
+            margin: 30px;
+            color: #8D6837;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .home-link:hover {
+            color: #3E2723;
+        }
+        
+        @media(max-width: 600px) {
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'booking/navbar.html' %}
+
+
+    <header>
+        <h1>ROYAL VILLA BOOKING</h1>
+        <p>My Booking History</p>
+    </header>
+
+    <div class="container">
+
+        {% for booking in bookings %}
+
+        <div class="card">
+
+            <h2>{{ booking.villa.villa_name }}</h2>
+
+            <p><strong>Customer:</strong> {{ booking.customer_name }}</p>
+            <p><strong>Email:</strong> {{ booking.email }}</p>
+            <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+            <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+            <p><strong>Guests:</strong> {{ booking.guests }}</p>
+            <p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
+
+            <form method="POST" action="{% url 'cancel_booking' booking.id %}">
+                {% csrf_token %}
+
+                <button type="submit" onclick="return confirm('Are you sure you want to cancel this booking?')">
+                    Cancel Booking
+                </button>
+            </form>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            <h2>No Bookings Found!</h2>
+            <p>You have not booked any villa yet.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="home-link" href="/">← Back to Home</a>
+
+</body>
+
+</html>

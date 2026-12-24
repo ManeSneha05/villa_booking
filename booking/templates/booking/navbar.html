@@ -1,0 +1,72 @@
+<style>
+    .main-nav {
+        background: #3E2723;
+        padding: 18px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-bottom: 3px solid #C5A15A;
+        font-family: Arial, sans-serif;
+    }
+    
+    .nav-logo {
+        color: #D7B875;
+        font-size: 22px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+    }
+    
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    
+    .nav-links a:hover {
+        color: #D7B875;
+    }
+    
+    @media(max-width: 650px) {
+        .main-nav {
+            justify-content: center;
+        }
+        .nav-links {
+            justify-content: center;
+            gap: 12px;
+        }
+    }
+</style>
+
+<nav class="main-nav">
+
+    <a href="/" class="nav-logo">ROYAL VILLA</a>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+        <a href="{% url 'villa_list' %}">Explore Villas</a>
+        <a href="{% url 'book_villa' %}">Book Villa</a> {% if user.is_authenticated %}
+
+        <a href="{% url 'my_bookings' %}">My Bookings</a>
+        <a href="{% url 'feedback' %}">Feedback</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+        <a href="{% url 'user_logout' %}">Logout</a> {% else %}
+
+        <a href="{% url 'user_login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'contact' %}">Contact Us</a> {% endif %}
+
+    </div>
+
+</nav>

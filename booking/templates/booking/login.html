@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Login | Royal Villa Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5EFE6;
+            margin: 0;
+            color: #3E2723;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3E2723, #6D4C41);
+            color: #F5EFE6;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 4px solid #C5A15A;
+        }
+        
+        header h1 {
+            font-family: Georgia, serif;
+            margin: 0;
+        }
+        
+        header p {
+            color: #E5D3B3;
+        }
+        
+        .container {
+            background: #FFFCF7;
+            width: 90%;
+            max-width: 430px;
+            margin: 55px auto;
+            padding: 35px 30px;
+            border: 1px solid #E0CEB4;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(62, 39, 35, 0.15);
+            text-align: center;
+        }
+        
+        h2 {
+            color: #4E342E;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #CDB99E;
+            border-radius: 6px;
+            background: white;
+            font-size: 15px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #A67C32;
+            box-shadow: 0 0 5px #D7B875;
+        }
+        
+        button {
+            width: 100%;
+            background: #C5A15A;
+            color: #3E2723;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #D7B875;
+        }
+        
+        a {
+            color: #8D6837;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            color: #3E2723;
+        }
+        
+        .error {
+            color: #B3261E;
+            font-weight: bold;
+        }
+        
+        @media(max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    {% include 'booking/navbar.html' %}
+
+    <header>
+        <h1>ROYAL VILLA BOOKING</h1>
+        <p>Welcome Back!</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Customer Login</h2>
+        <p>Login to continue your luxury experience.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Enter Username" required>
+
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login Now</button>
+
+            <p class="error">{{ error }}</p>
+        </form>
+
+        <p>New Customer?
+            <a href="{% url 'register' %}">Register Here</a>
+        </p>
+
+        <p><a href="/">← Back to Home</a></p>
+
+    </div>
+
+</body>
+
+</html>

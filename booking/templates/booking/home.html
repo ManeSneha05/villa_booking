@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Royal Villa Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Georgia, serif;
+            background: #F5EFE6;
+            color: #3E2723;
+        }
+        /* Navigation */
+        
+        nav {
+            background: #3E2723;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo {
+            color: #D7B875;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .nav-links a:hover {
+            color: #D7B875;
+        }
+        /* Hero Section */
+        
+        .hero {
+            min-height: 520px;
+            background: linear-gradient(rgba(35, 20, 15, 0.68), rgba(35, 20, 15, 0.68)), url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=85');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 750px;
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #F5EFE6;
+        }
+        
+        .gold-btn {
+            display: inline-block;
+            background: #C5A15A;
+            color: #3E2723;
+            padding: 15px 32px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .gold-btn:hover {
+            background: #E0C17D;
+            transform: translateY(-3px);
+        }
+        /* Common Sections */
+        
+        .section {
+            padding: 65px 7%;
+            text-align: center;
+        }
+        
+        .section h2 {
+            font-size: 32px;
+            color: #4E342E;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #795548;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        /* Destination Cards */
+        
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 22px;
+        }
+        
+        .destination-card {
+            background: #FFFCF7;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(62, 39, 35, 0.12);
+            transition: 0.3s;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-7px);
+        }
+        
+        .destination-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+        
+        .destination-card h3 {
+            padding: 17px;
+            color: #6D4C41;
+        }
+        /* Features */
+        
+        .features {
+            background: #E9DDCC;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature {
+            background: #FFFCF7;
+            padding: 28px 18px;
+            border-radius: 10px;
+            border-bottom: 3px solid #C5A15A;
+        }
+        
+        .feature h3 {
+            color: #6D4C41;
+            margin-bottom: 12px;
+        }
+        
+        .feature p {
+            color: #795548;
+            line-height: 1.6;
+        }
+        /* Call to Action */
+        
+        .cta {
+            background: linear-gradient(135deg, #3E2723, #6D4C41);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .cta p {
+            margin-bottom: 25px;
+            color: #E5D3B3;
+        }
+        /* Footer */
+        
+        footer {
+            background: #2B1B18;
+            color: #E5D3B3;
+            text-align: center;
+            padding: 25px 15px;
+            line-height: 2;
+        }
+        
+        footer a {
+            color: #D7B875;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        
+        @media(max-width: 650px) {
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 34px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .section h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+
+    {% include 'booking/navbar.html' %}
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            {% if user.is_authenticated %}
+            <h1>Welcome, {{ user.username }}!</h1>
+            {% else %}
+            <h1>Experience Luxury Living</h1>
+            {% endif %}
+
+            <p>
+                Discover beautiful villas, breathtaking destinations and unforgettable holiday experiences. Your dream vacation starts here!
+            </p>
+
+            <a href="{% url 'villa_list' %}" class="gold-btn">
+                EXPLORE OUR VILLAS
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Destinations -->
+
+    <section class="section">
+
+        <h2>Discover Beautiful Destinations</h2>
+
+        <p class="subtitle">
+            Find your perfect getaway at our beautiful villa destinations.
+        </p>
+
+        <div class="destinations">
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=700&q=80">
+                <h3>Mahabaleshwar</h3>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80">
+                <h3>Lonavala</h3>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80">
+                <h3>Goa</h3>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=80">
+                <h3>Panchgani</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Why Choose Us -->
+
+    <section class="section features">
+
+        <h2>Why Choose Royal Villa?</h2>
+
+        <p class="subtitle">
+            We make your holiday comfortable, relaxing and memorable.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <h3>Luxury Stays</h3>
+                <p>Enjoy beautiful villas with comfortable interiors.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Easy Booking</h3>
+                <p>Book your favourite villa through a simple process.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Beautiful Locations</h3>
+                <p>Explore peaceful and attractive holiday destinations.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Customer Support</h3>
+                <p>Contact us for any booking related questions.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Call To Action -->
+
+    <section class="cta">
+
+        <h2>Your Dream Stay Awaits!</h2>
+
+        <p>Book your favourite villa and create beautiful memories.</p>
+
+        <a href="{% url 'villa_list' %}" class="gold-btn">
+            BOOK YOUR STAY
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>ROYAL VILLA BOOKING</h3>
+
+        <p>Luxury • Comfort • Beautiful Stays</p>
+
+        <p>
+            <a href="/">Home</a>
+            <a href="{% url 'villa_list' %}">Villas</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </p>
+
+        <p>© 2026 Royal Villa Booking | All Rights Reserved</p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Contact Us | Royal Villa Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5EFE6;
+            margin: 0;
+            color: #3E2723;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3E2723, #6D4C41);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 4px solid #C5A15A;
+        }
+        
+        .container {
+            background: #FFFCF7;
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #D7C3A5;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #6D4C41;
+        }
+        
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #D7C3A5;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+        
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #C5A15A;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #C5A15A;
+            color: #3E2723;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #D7B875;
+        }
+        
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        a {
+            color: #8D6837;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'booking/navbar.html' %}
+
+    <header>
+        <h1>ROYAL VILLA BOOKING</h1>
+        <p>We Are Here To Help You</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Contact / Enquiry Form</h2>
+
+        {% if success %}
+        <p class="success">
+            Thank you! Your enquiry has been submitted successfully.
+        </p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Customer Name</label>
+            <input type="text" name="customer_name" placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter phone number" maxlength="15" required>
+
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="Enter subject" required>
+
+            <label>Your Message</label>
+            <textarea name="message" placeholder="Write your enquiry here..." required></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+        </form>
+
+        <div class="back">
+            <a href="/">← Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
